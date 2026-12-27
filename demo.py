@@ -136,7 +136,7 @@ def main():
             counts, audit = aggregate(sample_pickups(start, end), start, end)
             provenance = "SYNTHETIC yellow-taxi-like pickups (seed=12; no real trips)"
         actual, model, naive, m, b = evaluate(start, split, counts)
-    except (OSError, ValueError) as exc:
+    except (OSError, ValueError, OverflowError, csv.Error) as exc:
         p.exit(2, f"Error: {exc}\n")
     n = hour_count(start, split)
     print(provenance)

@@ -49,6 +49,16 @@ class DemandTests(unittest.TestCase):
         self.assertEqual(m["wape"], .75)
         self.assertIsNone(metrics([0], [1])["wape"])
 
+    def test_cli_reports_hostile_csv_without_traceback(self):
+        with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as folder:
+            path = Path(folder) / "hostile.csv"
+            path.write_text('tpep_pickup_datetime\n"' + "x" * 200_000 + '"\n', encoding="utf-8")
+            run = subprocess.run([sys.executable, "-B", str(Path(__file__).with_name("demo.py")),
+                                  "--csv", str(path), "--start", "2024-01-08", "--split", "2024-01-15",
+                                  "--end", "2024-01-16"], text=True, capture_output=True)
+            self.assertEqual(run.returncode, 2)
+            self.assertNotIn("Traceback", run.stderr)
+
     def test_invalid_window(self):
         with self.assertRaises(ValueError):
             validate_window(self.start, self.start + HOUR, self.end)
