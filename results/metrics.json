@@ -1,0 +1,324 @@
+{
+ "data": {
+  "months": [
+   "2025-11",
+   "2025-12",
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07",
+   "2026-08",
+   "2026-09",
+   "2026-10"
+  ],
+  "zones": 69,
+  "derived_sha256": "a5730ed3c11410a692e10ef18928516924accc9bf7a43a98d9ba3b2ad5a0859b",
+  "pickups": 40223277,
+  "zero_zone_hours": 0.11641188538151016
+ },
+ "splits": {
+  "train": {
+   "first": "2025-11-29 00:00:00",
+   "last": "2026-06-30 23:00:00",
+   "hours": 5136
+  },
+  "validation": {
+   "first": "2026-07-01 00:00:00",
+   "last": "2026-08-31 23:00:00",
+   "hours": 1488
+  },
+  "test": {
+   "first": "2026-09-01 00:00:00",
+   "last": "2026-10-31 23:00:00",
+   "hours": 1464
+  }
+ },
+ "wape_definition": "sum(|actual - predicted|) / sum(actual) over all zone-hours",
+ "horizons": {
+  "1h": {
+   "methods": {
+    "last_value": {
+     "kind": "baseline",
+     "validation": {
+      "mae": 14.306052282998285,
+      "rmse": 25.76871924369125,
+      "wape": 0.24541457195125027,
+      "bias": 0.008327489481065918
+     },
+     "test": {
+      "mae": 16.59995446265938,
+      "rmse": 29.421175662000383,
+      "wape": 0.23268658584543278,
+      "bias": -0.058357091945830365
+     }
+    },
+    "same_hour_last_week": {
+     "kind": "baseline",
+     "validation": {
+      "mae": 12.86272791023843,
+      "rmse": 25.927782446681825,
+      "wape": 0.22065492294950412,
+      "bias": 1.0543088670718403
+     },
+     "test": {
+      "mae": 13.631583115546052,
+      "rmse": 26.29212124387557,
+      "wape": 0.19107802626565215,
+      "bias": -2.489150233626356
+     }
+    },
+    "mean_same_hour_4_weeks": {
+     "kind": "baseline",
+     "validation": {
+      "mae": 11.583279764687548,
+      "rmse": 22.903331259620447,
+      "wape": 0.19870650470225984,
+      "bias": 3.276609007324295
+     },
+     "test": {
+      "mae": 12.885310247881524,
+      "rmse": 25.412320635525578,
+      "wape": 0.180617293612647,
+      "bias": -5.621307515641087
+     }
+    },
+    "ridge": {
+     "kind": "model",
+     "settings": {
+      "alpha": 10.0
+     },
+     "validation": {
+      "mae": 9.839642407460545,
+      "rmse": 17.93672891614334,
+      "wape": 0.16879510726031008,
+      "bias": 1.104467259996012
+     },
+     "test": {
+      "mae": 10.903044796314754,
+      "rmse": 19.338810132381887,
+      "wape": 0.15283127882555986,
+      "bias": -2.361058432141817
+     }
+    },
+    "boosting": {
+     "kind": "model",
+     "settings": {
+      "loss": "poisson",
+      "max_iter": 150
+     },
+     "validation": {
+      "mae": 8.152950610896946,
+      "rmse": 15.11477671599515,
+      "wape": 0.13986058800377993,
+      "bias": -0.48148254595063333
+     },
+     "test": {
+      "mae": 9.089932544015277,
+      "rmse": 16.323598438515926,
+      "wape": 0.12741633562851082,
+      "bias": -0.9791056174061121
+     }
+    }
+   },
+   "best_model": "boosting",
+   "best_baseline": "mean_same_hour_4_weeks",
+   "chosen_on": "validation MAE",
+   "test_mae_model_minus_baseline": {
+    "mean": -3.795377703866248,
+    "ci95_low": -4.672383257028679,
+    "ci95_high": -2.965103490164848,
+    "days": 61,
+    "samples": 5000
+   }
+  },
+  "24h": {
+   "methods": {
+    "same_hour_yesterday": {
+     "kind": "baseline",
+     "validation": {
+      "mae": 16.85872487143525,
+      "rmse": 35.56208355889772,
+      "wape": 0.28920464333016266,
+      "bias": 0.1874220819697678
+     },
+     "test": {
+      "mae": 19.357864100736517,
+      "rmse": 40.08091127706792,
+      "wape": 0.27134503995131076,
+      "bias": -0.6732992793220876
+     }
+    },
+    "same_hour_last_week": {
+     "kind": "baseline",
+     "validation": {
+      "mae": 12.86272791023843,
+      "rmse": 25.927782446681825,
+      "wape": 0.22065492294950412,
+      "bias": 1.0543088670718403
+     },
+     "test": {
+      "mae": 13.631583115546052,
+      "rmse": 26.29212124387557,
+      "wape": 0.19107802626565215,
+      "bias": -2.489150233626356
+     }
+    },
+    "mean_same_hour_4_weeks": {
+     "kind": "baseline",
+     "validation": {
+      "mae": 11.583279764687548,
+      "rmse": 22.903331259620447,
+      "wape": 0.19870650470225984,
+      "bias": 3.276609007324295
+     },
+     "test": {
+      "mae": 12.885310247881524,
+      "rmse": 25.412320635525578,
+      "wape": 0.180617293612647,
+      "bias": -5.621307515641087
+     }
+    },
+    "ridge": {
+     "kind": "model",
+     "settings": {
+      "alpha": 10.0
+     },
+     "validation": {
+      "mae": 11.003807654350332,
+      "rmse": 21.464906675795792,
+      "wape": 0.18876589375642236,
+      "bias": 2.056606599358322
+     },
+     "test": {
+      "mae": 12.417925893868611,
+      "rmse": 23.799909896763122,
+      "wape": 0.17406582566389608,
+      "bias": -4.5677038513586
+     }
+    },
+    "boosting": {
+     "kind": "model",
+     "settings": {
+      "loss": "absolute_error",
+      "max_iter": 150
+     },
+     "validation": {
+      "mae": 9.62747174412655,
+      "rmse": 18.550910454451202,
+      "wape": 0.16515540488171565,
+      "bias": 0.1015303447469344
+     },
+     "test": {
+      "mae": 11.12865757274458,
+      "rmse": 21.649339482089047,
+      "wape": 0.15599376139674123,
+      "bias": -4.152329524396158
+     }
+    }
+   },
+   "best_model": "boosting",
+   "best_baseline": "mean_same_hour_4_weeks",
+   "chosen_on": "validation MAE",
+   "test_mae_model_minus_baseline": {
+    "mean": -1.756652675136944,
+    "ci95_low": -2.313912477355359,
+    "ci95_high": -1.2321224396440864,
+    "days": 61,
+    "samples": 5000
+   }
+  }
+ },
+ "busiest_zones_1h": [
+  {
+   "zone_id": 237,
+   "zone": "Upper East Side South",
+   "test_pickups": 375872,
+   "mean_per_hour": 256.739990234375,
+   "model_1h_mae": 25.045,
+   "model_1h_wape": 0.0975
+  },
+  {
+   "zone_id": 236,
+   "zone": "Upper East Side North",
+   "test_pickups": 336446,
+   "mean_per_hour": 229.80999755859375,
+   "model_1h_mae": 25.365,
+   "model_1h_wape": 0.1104
+  },
+  {
+   "zone_id": 161,
+   "zone": "Midtown Center",
+   "test_pickups": 317144,
+   "mean_per_hour": 216.6300048828125,
+   "model_1h_mae": 21.869,
+   "model_1h_wape": 0.101
+  },
+  {
+   "zone_id": 142,
+   "zone": "Lincoln Square East",
+   "test_pickups": 246968,
+   "mean_per_hour": 168.69000244140625,
+   "model_1h_mae": 21.579,
+   "model_1h_wape": 0.1279
+  },
+  {
+   "zone_id": 186,
+   "zone": "Penn Station/Madison Sq West",
+   "test_pickups": 241362,
+   "mean_per_hour": 164.86000061035156,
+   "model_1h_mae": 22.433,
+   "model_1h_wape": 0.1361
+  },
+  {
+   "zone_id": 162,
+   "zone": "Midtown East",
+   "test_pickups": 239178,
+   "mean_per_hour": 163.3699951171875,
+   "model_1h_mae": 17.747,
+   "model_1h_wape": 0.1086
+  },
+  {
+   "zone_id": 79,
+   "zone": "East Village",
+   "test_pickups": 226197,
+   "mean_per_hour": 154.50999450683594,
+   "model_1h_mae": 17.57,
+   "model_1h_wape": 0.1137
+  },
+  {
+   "zone_id": 230,
+   "zone": "Times Sq/Theatre District",
+   "test_pickups": 220032,
+   "mean_per_hour": 150.3000030517578,
+   "model_1h_mae": 16.55,
+   "model_1h_wape": 0.1101
+  },
+  {
+   "zone_id": 68,
+   "zone": "East Chelsea",
+   "test_pickups": 218170,
+   "mean_per_hour": 149.02000427246094,
+   "model_1h_mae": 16.037,
+   "model_1h_wape": 0.1076
+  },
+  {
+   "zone_id": 234,
+   "zone": "Union Sq",
+   "test_pickups": 214349,
+   "mean_per_hour": 146.41000366210938,
+   "model_1h_mae": 14.698,
+   "model_1h_wape": 0.1004
+  }
+ ],
+ "environment": {
+  "python": "3.11.18",
+  "numpy": "2.4.6",
+  "pandas": "3.1.2",
+  "sklearn": "1.9.1",
+  "runtime_seconds": 255.4,
+  "note": "Runtime measured while the machine was running other work."
+ }
+}

@@ -1,0 +1,70 @@
+zone_id,zone,test_pickups,mean_per_hour,model_1h_mae,model_1h_wape
+237,Upper East Side South,375872,256.74,25.045,0.0975
+236,Upper East Side North,336446,229.81,25.365,0.1104
+161,Midtown Center,317144,216.63,21.869,0.101
+142,Lincoln Square East,246968,168.69,21.579,0.1279
+186,Penn Station/Madison Sq West,241362,164.86,22.433,0.1361
+162,Midtown East,239178,163.37,17.747,0.1086
+79,East Village,226197,154.51,17.57,0.1137
+230,Times Sq/Theatre District,220032,150.3,16.55,0.1101
+68,East Chelsea,218170,149.02,16.037,0.1076
+234,Union Sq,214349,146.41,14.698,0.1004
+239,Upper West Side South,212976,145.48,15.24,0.1048
+170,Murray Hill,209621,143.18,14.859,0.1038
+163,Midtown North,200354,136.85,14.846,0.1085
+48,Clinton East,187907,128.35,14.496,0.1129
+141,Lenox Hill West,184354,125.92,13.228,0.105
+249,West Village,177805,121.45,13.658,0.1125
+140,Lenox Hill East,166113,113.47,11.012,0.097
+246,West Chelsea/Hudson Yards,163730,111.84,15.057,0.1346
+164,Midtown South,162290,110.85,12.966,0.117
+238,Upper West Side North,158629,108.35,13.575,0.1253
+263,Yorkville West,158410,108.2,11.59,0.1071
+107,Gramercy,154174,105.31,12.057,0.1145
+229,Sutton Place/Turtle Bay North,132499,90.5,10.247,0.1132
+90,Flatiron,126395,86.34,10.737,0.1244
+262,Yorkville East,123722,84.51,10.452,0.1237
+231,TriBeCa/Civic Center,123216,84.16,11.515,0.1368
+148,Lower East Side,117079,79.97,10.61,0.1327
+114,Greenwich Village South,116575,79.63,10.246,0.1287
+113,Greenwich Village North,114037,77.89,9.819,0.126
+100,Garment District,103504,70.7,9.428,0.1333
+143,Lincoln Square West,101270,69.17,9.479,0.137
+43,Central Park,98298,67.14,11.494,0.1712
+137,Kips Bay,95598,65.3,9.074,0.139
+144,Little Italy/NoLiTa,90803,62.02,8.628,0.1391
+233,UN/Turtle Bay South,87113,59.5,8.774,0.1475
+158,Meatpacking/West Village West,85563,58.44,8.713,0.1491
+87,Financial District North,70822,48.38,8.032,0.166
+211,SoHo,70786,48.35,7.574,0.1567
+151,Manhattan Valley,68015,46.46,7.079,0.1524
+50,Clinton West,67397,46.04,8.659,0.1881
+75,East Harlem South,64024,43.73,6.818,0.1559
+166,Morningside Heights,62100,42.42,7.636,0.18
+13,Battery Park City,54941,37.53,6.041,0.161
+125,Hudson Sq,42120,28.77,5.448,0.1894
+261,World Trade Center,41951,28.66,5.328,0.1859
+41,Central Harlem,38672,26.42,5.451,0.2064
+4,Alphabet City,38570,26.35,5.245,0.1991
+74,East Harlem North,34907,23.84,5.09,0.2135
+88,Financial District South,33786,23.08,4.791,0.2076
+232,Two Bridges/Seward Park,29842,20.38,4.676,0.2294
+24,Bloomingdale,28107,19.2,4.473,0.233
+42,Central Harlem North,27224,18.6,4.403,0.2368
+224,Stuy Town/Peter Cooper Village,24096,16.46,3.991,0.2425
+244,Washington Heights South,23747,16.22,4.133,0.2548
+45,Chinatown,22184,15.15,3.743,0.247
+209,Seaport,21696,14.82,3.928,0.265
+116,Hamilton Heights,20182,13.79,3.636,0.2638
+152,Manhattanville,14040,9.59,3.036,0.3165
+243,Washington Heights North,10116,6.91,2.481,0.359
+127,Inwood,4460,3.05,1.555,0.5105
+12,Battery Park,2236,1.53,0.963,0.6305
+202,Roosevelt Island,1205,0.82,0.785,0.954
+194,Randalls Island,581,0.4,0.508,1.28
+128,Inwood Hill Park,419,0.29,0.405,1.4158
+153,Marble Hill,347,0.24,0.366,1.5433
+120,Highbridge Park,194,0.13,0.235,1.7728
+105,Governor's Island/Ellis Island/Liberty Island,2,0.0,0.004,2.6264
+103,Governor's Island/Ellis Island/Liberty Island,0,0.0,0.002,
+104,Governor's Island/Ellis Island/Liberty Island,0,0.0,0.002,
