@@ -1,70 +1,127 @@
-# 12 · Hourly yellow-taxi pickup forecasting
+# NYC ride demand forecast
 
-**Interview pitch:** Forecast hourly recorded taxi pickups with a transparent, train-only weekday/hour profile and compare it against a prior-week naive forecaster. This measures completed/recorded service volume as a demand proxy, **not Uber ground truth, latent ride requests, or surge pricing**.
+**Question:** how many yellow-taxi pickups will each Manhattan taxi zone record in a given hour, one
+hour and one day ahead, and how much does a learned model improve on naive forecasts?
+
+Use case: the kind of short-horizon forecast used to plan vehicle positioning or staffing.
+
+> Recorded **yellow-taxi pickups are a proxy for observed ride activity**. They are not Uber demand,
+> not ride requests, and they miss unmet demand.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    A[Seeded synthetic pickup rows] --> C[Timestamp parsing and audit]
-    B[Local TLC yellow taxi CSV] --> C
-    C --> D[Hourly counts, explicit zero hours]
-    D --> E[Earlier train window]
-    D --> F[Later actuals]
-    E --> G[168 weekday-hour means]
-    D --> H[Previous-week observed baseline]
-    G --> I[Holdout metrics]
-    H --> I
-    F --> I
-    I --> J[Terminal table and bars]
+    A[TLC monthly parquet, 12 months] --> C[Hourly counts per Manhattan zone]
+    B[TLC zone lookup and shapefile] --> C
+    B --> G[Simplified zone polygons]
+    C --> D[data/derived + provenance.json]
+    G --> D
+    D --> E[Calendar, lag and geographic features]
+    E --> F[Naive baselines, ridge, gradient boosting]
+    F -->|select on Jul-Aug| H[Refit Nov-Aug, test Sep-Oct]
+    H --> I[results: metrics, predictions, plots]
+    I --> J[Streamlit dashboard with zone map]
 ```
+
+## Data
+
+| Item | Value |
+|---|---|
+| Source | [NYC TLC trip record data](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page): yellow taxi parquet, zone lookup, zone shapefile |
+| Months | 2025-11 to 2026-10 (retrieved 2026-12-27 UTC) |
+| Rows read | 46,431,943 |
+| Kept (Manhattan, inside the file's month) | 40,223,277; 236 stamped outside the month, the rest picked up elsewhere |
+| Committed | 8,760 hours x 69 zones of counts, simplified polygons; SHA-256 and every source URL in `data/derived/provenance.json` |
+
+Raw files (about 0.8 GB) are not committed. No trip-level deduplication or fare/distance filtering is
+applied: every recorded pickup counts. Timestamps are New York wall-clock time; the repeated hour on
+2025-11-02 and the missing hour on 2026-03-08 are excluded as training targets.
+
+## Method
+
+- **Splits (chronological):** train 2025-11-29 to 2026-06-30 (after four weeks of warm-up),
+  validation July and August 2026, test September and October 2026.
+- **Selection:** settings chosen by validation MAE, then refit on train plus validation and scored on
+  the test months.
+- **Leakage control:** at horizon *h* a row for hour *t* reads counts up to *t - h* only (tested by
+  overwriting later hours). Both horizons are rolling forecasts over the test period.
+- **Features:** hour, weekday, weekend, US federal holiday; zone id, centroid and area; recent and
+  weekly lags, rolling means, mean of the five nearest zones and Manhattan total.
+- **Baselines:** last value (or same hour yesterday at 24 h), same hour last week, mean of the same
+  hour over the previous four weeks.
+- **Models:** ridge regression and histogram gradient boosting.
+- **Metrics:** MAE and RMSE in pickups per zone-hour, and WAPE = sum of absolute errors / sum of
+  actual pickups. WAPE stays defined with zero-pickup hours (11.6% of zone-hours), unlike MAPE.
+
+## Results (test: 61 days, 69 zones)
+
+Reproduce with `python run_experiment.py`; raw output is in [`results/metrics.json`](results/metrics.json).
+
+**One hour ahead**
+
+| Method | MAE | RMSE | WAPE |
+|---|---:|---:|---:|
+| Last value | 16.60 | 29.42 | 23.3% |
+| Same hour last week | 13.63 | 26.29 | 19.1% |
+| Mean of same hour, 4 weeks | 12.89 | 25.41 | 18.1% |
+| Ridge | 10.90 | 19.34 | 15.3% |
+| **Gradient boosting** | **9.09** | **16.32** | **12.7%** |
+
+**24 hours ahead**
+
+| Method | MAE | RMSE | WAPE |
+|---|---:|---:|---:|
+| Same hour yesterday | 19.36 | 40.08 | 27.1% |
+| Same hour last week | 13.63 | 26.29 | 19.1% |
+| Mean of same hour, 4 weeks | 12.89 | 25.41 | 18.1% |
+| Ridge | 12.42 | 23.80 | 17.4% |
+| **Gradient boosting** | **11.13** | **21.65** | **15.6%** |
+
+Against the best baseline, boosting lowers MAE by 3.80 pickups at 1 h (day-bootstrap 95% interval
+2.97 to 4.67) and by 1.76 at 24 h (1.23 to 2.31).
+
+Errors are uneven. In the five busiest zones 1 h WAPE is 10% to 14%; the median zone is about 15%;
+8 very low-volume zones exceed 50% and two zones recorded no test pickups. The models under-forecast
+on average (-1.0 pickups per zone-hour at 1 h, -4.2 at 24 h): autumn demand was higher than in the
+summer months that precede it.
+
+![Actual versus predicted](results/actual_vs_predicted.png)
+
+![Zone map of demand and error](results/zone_map.png)
 
 ## Setup and run
 
-Python 3.11+; verified on **3.14.6**. Standard library only, no install, credentials, internet or external ML service for the sample. From this directory:
+Python 3.11. No keys or accounts. The committed derived data is enough for everything except
+rebuilding it.
 
-```powershell
-python -B demo.py --sample
-python -B -m unittest discover -v
+```bash
+pip install -r requirements.txt
+python -m unittest discover -v      # offline tests
+python run_experiment.py            # about 4 to 5 minutes on a lightly loaded laptop CPU
+streamlit run app.py                # dashboard
+python -I fetch_data.py             # optional: download about 0.8 GB and rebuild data/derived
 ```
 
-### Optional real NYC TLC ingestion
+`demo.py` is the original standard-library citywide demo (synthetic by default, `--csv` for a local
+export). See [DEMO.md](DEMO.md).
 
-The [TLC trip-record data page](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page) publishes yellow-taxi records (primarily Parquet); for this dependency-free implementation get a **complete local CSV export** from [NYC Open Data's 2024 Yellow Taxi Trip Data](https://data.nyc.gov/Transportation/2024-Yellow-Taxi-Trip-Data/rwwi-khbc/data), or convert downloaded TLC Parquet externally. Only `tpep_pickup_datetime` is required (header case-insensitive; other columns ignored). No direct Parquet reader by design. Use a narrowly scoped, complete time-window export, not a default limited preview; supply its matching time bounds:
+## Trade-offs
 
-```powershell
-python -B demo.py --csv yellow_taxi.csv --start 2024-01-08 --split 2024-02-12 --end 2024-02-26
-```
+- One pooled model for all zones: simple and data-efficient, but low-volume zones get little attention.
+- Gradient boosting over a neural sequence or graph model: minutes to train on CPU, and lag features
+  already capture most of the structure.
+- Absolute-scale losses favour busy zones; that matches WAPE but not a per-zone fairness goal.
+- A small hyperparameter grid (three boosting losses, two ridge strengths), not a search.
 
-The CLI audits invalid/out-of-window rows, counts accepted rows, prints SHA-256 and absolute input path; user-supplied data provenance and completeness are not independently verified. Timestamp handling is naive NYC-local wall-clock time (no DST adjustment); choose windows not spanning daylight-saving transitions. Ends are exclusive, first split hour belongs to test. At least seven training days, at most a 366-day total window. Real file mode does not silently generate a sample on errors.
+## Limitations
 
-The default sample generates artificial trip rows from seed 12 with intentionally stable weekday/hour patterns plus noise; no public records or actual company data are embedded.
+- One year of data and one two-month test window; no rolling-origin backtest, so seasonal
+  generalisation is unproven.
+- No weather, events, price, transit disruption or supply information.
+- Yellow taxi only: excludes green taxi and app-based (for-hire vehicle) trips.
+- Point forecasts only, no prediction intervals.
+- Offline batch evaluation. TLC publishes files with a delay of about two months, so this data source
+  cannot drive a live forecast.
 
-## Method and actual test evidence
-
-- Aggregate into contiguous hourly buckets; fill hours without observed rows with zero. A zero is not proof of zero demand. Fit 168 weekday/hour means from the first 5 weeks only. Predict each test hour from the frozen profile; never refit with test counts.
-- Baseline: predict each hour from its observed count 168 hours earlier. This is a **rolling one-hour-ahead** evaluation, so after the first test week the baseline can use already-observed test-week counts (never current/future values). It is not an open-loop two-week forecast.
-- MAE = mean absolute error (pickups/hour); RMSE = root mean squared error; WAPE = total absolute error / total observed pickups. Lower is better; WAPE undefined for zero total actuals.
-
-Measured default synthetic split: 840 train hours (21,989 pickups), 336 test hours (8,497 pickups), 30,486 accepted rows; 6 zero-count hours.
-
-| Predictor | MAE | RMSE | WAPE |
-|---|---:|---:|---:|
-| Prior-week naive | 6.63 | 8.40 | 26.2% |
-| Frozen weekday/hour mean | 5.12 | 6.37 | 20.2% |
-
-Computed MAE change: **−22.9%** versus naive. This is evidence for the synthetic pattern only; no real TLC forecast result is claimed. `evidence.txt` contains actual output, including first-day observed/predicted rows and bars.
-
-**8/8 unittest tests passed**, sample demo exited 0 on Python 3.14.6. Tests cover CSV parsing and missing headers, aggregation/zero fill, known metric values, split constraints, train-only profile, prior-week baseline alignment, seed repeatability, and real-format local CSV CLI and hash with a fabricated fixture. No real TLC file was supplied/downloaded; the real dataset has not been benchmarked here.
-
-## Limitations, cost, tradeoffs
-
-- Citywide totals only; no geographic zones or trip costs. Records represent pickups, not requests, rejected rides, available drivers, or unmet demand. Duplicate trip rows and incomplete CSV exports bias counts; no reliable trip ID is assumed, so rows are not deduplicated. Zero fill makes this especially sensitive to partial files or missing hours.
-- No holiday, weather, special-event, season, daylight-saving, trend or uncertainty model. The simple profile may fail on changed demand or new regimes. Real next steps: rolling-origin validation, zone-level data-quality checks, stronger baselines and optionally a fitted tree model only after measuring these on real data.
-- $0 marginal service/model charges; CPU only. Stream CSV rows in O(rows) time (one additional sequential pass for file hash); keep O(hours) counts plus 168 profile slots. No dataframe, server, paid API, or heavyweight dependency; CSV export/conversion and complete data availability are the real-data costs/tradeoffs. Terminal bars make comparison visible without a frontend or extra installs.
-
-## 30-second demo
-
-1. Run `python -B demo.py --sample` and identify the synthetic source and 5-week/2-week cutoff.
-2. Compare both computed MAEs and show a few actual/profile/naive rows. Explain why a 168-hour lag is a valid rolling baseline.
-3. Run `python -B -m unittest discover -v`. State that the optional TLC CSV route is schema-tested, not a measured real-world result or Uber prediction.
+Data: NYC Taxi and Limousine Commission.
