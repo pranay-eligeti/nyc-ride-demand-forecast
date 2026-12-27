@@ -98,7 +98,7 @@ rebuilding it.
 ```bash
 pip install -r requirements.txt
 python -m unittest discover -v      # offline tests
-python run_experiment.py            # about 4 to 5 minutes on a lightly loaded laptop CPU
+python run_experiment.py            # 255 s measured here on CPU, with other jobs running
 streamlit run app.py                # dashboard
 python -I fetch_data.py             # optional: download about 0.8 GB and rebuild data/derived
 ```
