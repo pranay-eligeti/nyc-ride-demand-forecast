@@ -1,0 +1,4 @@
+-r requirements-ci.txt
+# only needed to rebuild the derived data with fetch_data.py
+pyarrow==26.0.1
+pyshp==3.2.0
