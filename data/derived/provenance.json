@@ -1,0 +1,219 @@
+{
+ "source": "NYC Taxi and Limousine Commission trip record data (yellow taxi), zone lookup and shapefile",
+ "source_page": "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page",
+ "query": "Monthly parquet files; columns tpep_pickup_datetime, PULocationID; Manhattan zones only",
+ "retrieved_utc": "2026-12-27T09:24:58+00:00",
+ "months": [
+  "2025-11",
+  "2025-12",
+  "2026-01",
+  "2026-02",
+  "2026-03",
+  "2026-04",
+  "2026-05",
+  "2026-06",
+  "2026-07",
+  "2026-08",
+  "2026-09",
+  "2026-10"
+ ],
+ "raw_files": [
+  {
+   "file": "taxi_zone_lookup.csv",
+   "url": "https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv",
+   "bytes": 12331,
+   "sha256": "1a99e105092230f8620f301edcca7f80d3080642ff404d28ed957d3fa222c8ed",
+   "retrieved_utc": "2026-12-27T09:23:15+00:00"
+  },
+  {
+   "file": "taxi_zones.zip",
+   "url": "https://d37ci6vzurychx.cloudfront.net/misc/taxi_zones.zip",
+   "bytes": 1022574,
+   "sha256": "f6d711917bb4340f8f644d5366c51665489eb2d426dd1a4a55677721ae5adf17",
+   "retrieved_utc": "2026-12-27T09:23:17+00:00"
+  },
+  {
+   "file": "yellow_tripdata_2025-11.parquet",
+   "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-11.parquet",
+   "bytes": 71134255,
+   "sha256": "2cf2f3127f96d4d5dea30f8afe05119cf8e4ba57bd9e60b789d3f296fc8459ab",
+   "retrieved_utc": "2026-12-27T09:23:25+00:00"
+  },
+  {
+   "file": "yellow_tripdata_2025-12.parquet",
+   "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-12.parquet",
+   "bytes": 73701327,
+   "sha256": "eaba7ff61ebb6453fc6f673fda43d621380307f869b768b124992e8486c785e1",
+   "retrieved_utc": "2026-12-27T09:23:36+00:00"
+  },
+  {
+   "file": "yellow_tripdata_2026-01.parquet",
+   "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2026-01.parquet",
+   "bytes": 64165080,
+   "sha256": "8b3933fe6f0d7b6d8826613c0dd724edc680ff7c49e2bd4c7635c05102728637",
+   "retrieved_utc": "2026-12-27T09:23:45+00:00"
+  },
+  {
+   "file": "yellow_tripdata_2026-02.parquet",
+   "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2026-02.parquet",
+   "bytes": 58683353,
+   "sha256": "5352ca800f29c40a221ed5b0c6392c451fde7fcd236a73651bd5aea74713a26c",
+   "retrieved_utc": "2026-12-27T09:23:52+00:00"
+  },
+  {
+   "file": "yellow_tripdata_2026-03.parquet",
+   "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2026-03.parquet",
+   "bytes": 67891249,
+   "sha256": "d7af794a7ac06cbbb5afb4d1df9e86d84f2e878584de708ff2ffca4bd7d234d9",
+   "retrieved_utc": "2026-12-27T09:24:00+00:00"
+  },
+  {
+   "file": "yellow_tripdata_2026-04.parquet",
+   "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2026-04.parquet",
+   "bytes": 64818115,
+   "sha256": "e03b82d5722a6b21d4fbce011afd8837495202c0b5db77ff0d8d15dd80834ba8",
+   "retrieved_utc": "2026-12-27T09:24:08+00:00"
+  },
+  {
+   "file": "yellow_tripdata_2026-05.parquet",
+   "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2026-05.parquet",
+   "bytes": 69699174,
+   "sha256": "9aa5a1609e2bf07d9051b7d530de05b1019e12a560ecb2c59c137c8b3a8b6750",
+   "retrieved_utc": "2026-12-27T09:24:16+00:00"
+  },
+  {
+   "file": "yellow_tripdata_2026-06.parquet",
+   "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2026-06.parquet",
+   "bytes": 65465637,
+   "sha256": "f340c62a18885c56176433c9db28e97d0a8a14e6e49869276ad8afb20ebf088b",
+   "retrieved_utc": "2026-12-27T09:24:24+00:00"
+  },
+  {
+   "file": "yellow_tripdata_2026-07.parquet",
+   "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2026-07.parquet",
+   "bytes": 61685033,
+   "sha256": "3260bb629c2f334055f8a566cbb02c15476b15120c45d7ad0aae46fc4bb06612",
+   "retrieved_utc": "2026-12-27T09:24:31+00:00"
+  },
+  {
+   "file": "yellow_tripdata_2026-08.parquet",
+   "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2026-08.parquet",
+   "bytes": 59043961,
+   "sha256": "6683a025443afcbb28ac4f238fcbb6334767dc69fab4a16b1eb16a78dcd013cd",
+   "retrieved_utc": "2026-12-27T09:24:38+00:00"
+  },
+  {
+   "file": "yellow_tripdata_2026-09.parquet",
+   "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2026-09.parquet",
+   "bytes": 67374896,
+   "sha256": "32d8d883e3fb9c0d681f4d47b205afe0fcb2a4830739673b4dd3bafbac9b0086",
+   "retrieved_utc": "2026-12-27T09:24:47+00:00"
+  },
+  {
+   "file": "yellow_tripdata_2026-10.parquet",
+   "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2026-10.parquet",
+   "bytes": 75037842,
+   "sha256": "c6f2b92a084aaea876f54fe191c0b0059fac657ffa9fc7435289ae96e1318368",
+   "retrieved_utc": "2026-12-27T09:24:58+00:00"
+  }
+ ],
+ "monthly_audit": {
+  "2025-11": {
+   "rows": 4181444,
+   "missing_time": 0,
+   "outside_month": 24,
+   "other_zone": 573472,
+   "kept": 3607948
+  },
+  "2025-12": {
+   "rows": 4305006,
+   "missing_time": 0,
+   "outside_month": 9,
+   "other_zone": 597788,
+   "kept": 3707209
+  },
+  "2026-01": {
+   "rows": 3724889,
+   "missing_time": 0,
+   "outside_month": 7,
+   "other_zone": 544279,
+   "kept": 3180603
+  },
+  "2026-02": {
+   "rows": 3399866,
+   "missing_time": 0,
+   "outside_month": 16,
+   "other_zone": 490530,
+   "kept": 2909320
+  },
+  "2026-03": {
+   "rows": 3952451,
+   "missing_time": 0,
+   "outside_month": 19,
+   "other_zone": 560503,
+   "kept": 3391929
+  },
+  "2026-04": {
+   "rows": 3831240,
+   "missing_time": 0,
+   "outside_month": 12,
+   "other_zone": 520161,
+   "kept": 3311067
+  },
+  "2026-05": {
+   "rows": 4090836,
+   "missing_time": 0,
+   "outside_month": 14,
+   "other_zone": 553176,
+   "kept": 3537646
+  },
+  "2026-06": {
+   "rows": 3837248,
+   "missing_time": 0,
+   "outside_month": 17,
+   "other_zone": 451299,
+   "kept": 3385932
+  },
+  "2026-07": {
+   "rows": 3530109,
+   "missing_time": 0,
+   "outside_month": 46,
+   "other_zone": 439631,
+   "kept": 3090432
+  },
+  "2026-08": {
+   "rows": 3336716,
+   "missing_time": 0,
+   "outside_month": 15,
+   "other_zone": 442032,
+   "kept": 2894669
+  },
+  "2026-09": {
+   "rows": 3876044,
+   "missing_time": 0,
+   "outside_month": 22,
+   "other_zone": 493563,
+   "kept": 3382459
+  },
+  "2026-10": {
+   "rows": 4366094,
+   "missing_time": 0,
+   "outside_month": 35,
+   "other_zone": 541996,
+   "kept": 3824063
+  }
+ },
+ "shapefile_locationid_mismatches": [],
+ "derived_files": {
+  "hourly_pickups.csv.gz": {
+   "sha256": "a5730ed3c11410a692e10ef18928516924accc9bf7a43a98d9ba3b2ad5a0859b",
+   "rows": 8760,
+   "zones": 69,
+   "pickups": 40223277
+  },
+  "manhattan_zones.json": {
+   "sha256": "7fd4da6f5545332bb8196d69fabce893716ff342cf2e7afeb775b01088c28f39",
+   "rows": 69
+  }
+ }
+}
