@@ -50,7 +50,8 @@ applied: every recorded pickup counts. Timestamps are New York wall-clock time; 
   weekly lags, rolling means, mean of the five nearest zones and Manhattan total.
 - **Baselines:** last value (or same hour yesterday at 24 h), same hour last week, mean of the same
   hour over the previous four weeks.
-- **Models:** ridge regression and histogram gradient boosting.
+- **Models:** ridge regression (lag and rolling-mean features only) and histogram gradient boosting
+  (all features).
 - **Metrics:** MAE and RMSE in pickups per zone-hour, and WAPE = sum of absolute errors / sum of
   actual pickups. WAPE stays defined with zero-pickup hours (11.6% of zone-hours), unlike MAPE.
 
@@ -82,7 +83,8 @@ Against the best baseline, boosting lowers MAE by 3.80 pickups at 1 h (day-boots
 2.97 to 4.67) and by 1.76 at 24 h (1.23 to 2.31).
 
 Errors are uneven. In the five busiest zones 1 h WAPE is 10% to 14%; the median zone is about 15%;
-8 very low-volume zones exceed 50% and two zones recorded no test pickups. The models under-forecast
+8 very low-volume zones exceed 50% and two zones recorded no test pickups (their WAPE is
+undefined; the maps draw them at the cap). The models under-forecast
 on average (-1.0 pickups per zone-hour at 1 h, -4.2 at 24 h): autumn demand was higher than in the
 summer months that precede it.
 
@@ -116,6 +118,7 @@ export). See [DEMO.md](DEMO.md).
 
 ## Limitations
 
+- The bootstrap resamples days as if independent, so the intervals are probably too narrow.
 - One year of data and one two-month test window; no rolling-origin backtest, so seasonal
   generalisation is unproven.
 - No weather, events, price, transit disruption or supply information.

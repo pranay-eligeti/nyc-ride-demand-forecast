@@ -1,6 +1,6 @@
 """Download TLC yellow-taxi months and zone files, then write small derived files.
 
-Raw downloads stay under data/raw/ (git-ignored, about 0.9 GB). Needs pyshp
+Raw downloads stay under data/raw/ (git-ignored, about 0.8 GB). Needs pyshp
 once, to read the official shapefile (pip install pyshp).
 
     python -I fetch_data.py

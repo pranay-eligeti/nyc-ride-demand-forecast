@@ -44,7 +44,7 @@ def split_rows(index, splits):
 
 
 class Ridged:
-    """Linear model on the lag and calendar features (not zone ids or coordinates)."""
+    """Linear model on the lag and rolling-mean features only (no calendar, zone or total)."""
 
     def __init__(self, names, alpha=1.0):
         self.columns = [i for i, n in enumerate(names) if n.startswith(("lag", "mean", "same", "neighbour"))]
